@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoShield Pro – Premium Auto Detailing & Servicing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#ceramic">Ceramic Coating</a></li>
+      <li><a href="#parts">Parts Estimator</a></li>
+      <li><a href="#appointment">Book Appointment</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollToSection('appointment')">Book Now</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1920&q=85&auto=format&fit=crop" alt="Luxury car" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Rated #1 Detailing Studio in the City</div>
+    <h1 class="hero-title">Your Car Deserves<br/><span class="gradient-text">Perfection</span></h1>
+    <p class="hero-subtitle">Premium ceramic coatings, maintenance packages & expert servicing — all under one roof. We treat every vehicle like our own.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('appointment')">📅 Book a Service</button>
+      <button class="btn-outline" onclick="scrollToSection('services')">Explore Packages</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Cars Detailed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Satisfaction</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">Years Experience</span></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════ TRUST BADGES ══════════ -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item">🏅 ISO Certified Workshop</div>
+      <div class="trust-divider">|</div>
+      <div class="trust-item">🔧 OEM Parts Only</div>
+      <div class="trust-divider">|</div>
+      <div class="trust-item">🛡️ 5-Year Warranty</div>
+      <div class="trust-divider">|</div>
+      <div class="trust-item">🚗 Free Pickup & Drop</div>
+      <div class="trust-divider">|</div>
+      <div class="trust-item">💳 0% EMI Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES / MAINTENANCE PACKAGES ══════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Packages</span>
+      <h2 class="section-title">Maintenance <span class="gradient-text">Packages</span></h2>
+      <p class="section-sub">Choose the right care plan for your vehicle — from quick refreshes to comprehensive overhauls.</p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Basic -->
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="Basic wash" />
+          <div class="package-badge basic">BASIC</div>
+        </div>
+        <div class="package-body">
+          <h3>Refresh Wash</h3>
+          <p class="pkg-price">Starting at <strong>$29</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Exterior Hand Wash</li>
+            <li>✅ Interior Vacuum</li>
+            <li>✅ Dashboard Wipe</li>
+            <li>✅ Tyre Dressing</li>
+            <li>✅ Window Clean</li>
+            <li>⬜ Paint Correction</li>
+            <li>⬜ Ceramic Sealant</li>
+          </ul>
+          <button class="pkg-btn" onclick="scrollToSection('appointment')">Select Plan</button>
+        </div>
+      </div>
+
+      <!-- Standard -->
+      <div class="package-card featured">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" alt="Detailing" />
+          <div class="package-badge standard">POPULAR ★</div>
+        </div>
+        <div class="package-body">
+          <h3>Full Detail</h3>
+          <p class="pkg-price">Starting at <strong>$149</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Exterior Hand Wash</li>
+            <li>✅ Clay Bar Treatment</li>
+            <li>✅ Single Stage Polish</li>
+            <li>✅ Interior Deep Clean</li>
+            <li>✅ Leather Conditioning</li>
+            <li>✅ Engine Bay Clean</li>
+            <li>⬜ Paint Correction</li>
+          </ul>
+          <button class="pkg-btn btn-gold" onclick="scrollToSection('appointment')">Select Plan</button>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80&auto=format&fit=crop" alt="Premium car" />
+          <div class="package-badge premium">PREMIUM</div>
+        </div>
+        <div class="package-body">
+          <h3>Ultimate Care</h3>
+          <p class="pkg-price">Starting at <strong>$349</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Full Detail Package</li>
+            <li>✅ Multi-Stage Paint Correction</li>
+            <li>✅ Ceramic Sealant Layer</li>
+            <li>✅ Headlight Restoration</li>
+            <li>✅ Odour Elimination</li>
+            <li>✅ Alloy Wheel Refurb</li>
+            <li>✅ 1-Year Protection</li>
+          </ul>
+          <button class="pkg-btn" onclick="scrollToSection('appointment')">Select Plan</button>
+        </div>
+      </div>
+
+      <!-- Fleet / Mechanic -->
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80&auto=format&fit=crop" alt="Mechanic" />
+          <div class="package-badge fleet">FLEET</div>
+        </div>
+        <div class="package-body">
+          <h3>Fleet Service</h3>
+          <p class="pkg-price">Starting at <strong>$89/vehicle</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Dedicated Account Manager</li>
+            <li>✅ Priority Scheduling</li>
+            <li>✅ Full Maintenance Log</li>
+            <li>✅ Monthly Reports</li>
+            <li>✅ Oil & Fluid Changes</li>
+            <li>✅ Safety Inspections</li>
+            <li>✅ Bulk Discounts</li>
+          </ul>
+          <button class="pkg-btn" onclick="scrollToSection('appointment')">Select Plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CERAMIC COATING TIERS ══════════ -->
+<section class="section section-dark" id="ceramic">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Advanced Protection</span>
+      <h2 class="section-title">Ceramic Coating <span class="gradient-text">Tiers</span></h2>
+      <p class="section-sub">Nano-ceramic technology that creates an ultra-hard, hydrophobic layer bonded to your paint — lasting years, not months.</p>
+    </div>
+
+    <!-- What is Ceramic -->
+    <div class="ceramic-intro">
+      <div class="ceramic-intro-img">
+        <img src="https://images.unsplash.com/photo-1575650772416-16b0f35cde0d?w=800&q=85&auto=format&fit=crop" alt="Ceramic coating water beading" />
+        <div class="ceramic-glow"></div>
+      </div>
+      <div class="ceramic-intro-text">
+        <h3>Why Ceramic Coating?</h3>
+        <div class="ceramic-benefits">
+          <div class="benefit-item"><span class="benefit-icon">💧</span><div><strong>Hydrophobic Shield</strong><p>Water, mud, and contaminants bead off effortlessly.</p></div></div>
+          <div class="benefit-item"><span class="benefit-icon">☀️</span><div><strong>UV Protection</strong><p>Prevents oxidation and paint fade from sunlight.</p></div></div>
+          <div class="benefit-item"><span class="benefit-icon">🔬</span><div><strong>Scratch Resistance</strong><p>9H hardness rating — harder than your car's factory clear coat.</p></div></div>
+          <div class="benefit-item"><span class="benefit-icon">✨</span><div><strong>Mirror Gloss</strong><p>Deep, candy-like gloss that lasts for years.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coating Tiers -->
+    <div class="ceramic-tiers">
+      <div class="tier-card tier-silver">
+        <div class="tier-icon">🥈</div>
+        <h3>Silver Shield</h3>
+        <div class="tier-duration">1 Year Protection</div>
+        <div class="tier-price">$499</div>
+        <ul class="tier-list">
+          <li>1 Layer Ceramic Coating</li>
+          <li>Basic Paint Decontamination</li>
+          <li>Hydrophobic Protection</li>
+          <li>Gloss Enhancement</li>
+          <li>Basic Maintenance Kit</li>
+        </ul>
+        <div class="tier-warranty">1-Year Warranty Included</div>
+        <button class="tier-btn" onclick="scrollToSection('appointment')">Get Quote</button>
+      </div>
+
+      <div class="tier-card tier-gold featured-tier">
+        <div class="tier-label">BEST VALUE</div>
+        <div class="tier-icon">🥇</div>
+        <h3>Gold Guard</h3>
+        <div class="tier-duration">3 Year Protection</div>
+        <div class="tier-price">$899</div>
+        <ul class="tier-list">
+          <li>2 Layers Ceramic Coating</li>
+          <li>Full Paint Correction</li>
+          <li>Superior Hydrophobic Shield</li>
+          <li>Swirl Mark Removal</li>
+          <li>Interior Coating Add-on</li>
+          <li>Premium Maintenance Kit</li>
+        </ul>
+        <div class="tier-warranty">3-Year Warranty Included</div>
+        <button class="tier-btn tier-btn-gold" onclick="scrollToSection('appointment')">Get Quote</button>
+      </div>
+
+      <div class="tier-card tier-platinum">
+        <div class="tier-icon">💎</div>
+        <h3>Platinum Armor</h3>
+        <div class="tier-duration">5 Year Protection</div>
+        <div class="tier-price">$1,499</div>
+        <ul class="tier-list">
+          <li>3 Layers Premium Ceramic</li>
+          <li>Multi-Stage Paint Correction</li>
+          <li>Glass & Alloy Coating</li>
+          <li>Interior Leather Coating</li>
+          <li>Graphene Booster Layer</li>
+          <li>Lifetime Maintenance Checks</li>
+        </ul>
+        <div class="tier-warranty">5-Year Warranty Included</div>
+        <button class="tier-btn" onclick="scrollToSection('appointment')">Get Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BEFORE / AFTER ══════════ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Work</span>
+      <h2 class="section-title">Before & <span class="gradient-text">After</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=700&q=80&auto=format&fit=crop" alt="Polished car" />
+        <div class="gallery-overlay"><span>Paint Correction – BMW 5 Series</span></div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80&auto=format&fit=crop" alt="Sports car" />
+        <div class="gallery-overlay"><span>Ceramic Coating – Porsche 911</span></div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=80&auto=format&fit=crop" alt="Interior" />
+        <div class="gallery-overlay"><span>Interior Restoration – Range Rover</span></div>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=80&auto=format&fit=crop" alt="Classic car" />
+        <div class="gallery-overlay"><span>Full Detail – Mercedes S-Class</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SPARE PARTS ESTIMATOR ══════════ -->
+<section class="section section-dark" id="parts">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Spare Parts</span>
+      <h2 class="section-title">Parts Cost <span class="gradient-text">Estimator</span></h2>
+      <p class="section-sub">Get an instant estimate for genuine OEM spare parts. All prices include parts + labor.</p>
+    </div>
+
+    <div class="estimator-wrap">
+      <div class="estimator-left">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80&auto=format&fit=crop" alt="Car parts" />
+        <div class="estimator-note">
+          <span>💡</span>
+          <p>All estimates are indicative. Final pricing depends on your car model and inspection. Book a service for an accurate quote.</p>
+        </div>
+      </div>
+
+      <div class="estimator-form-wrap">
+        <div class="estimator-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vehicle Make</label>
+              <select id="carMake" onchange="updateEstimate()">
+                <option value="">Select Make</option>
+                <option value="1">Toyota</option>
+                <option value="1.1">Honda</option>
+                <option value="1.2">Hyundai</option>
+                <option value="1.5">Kia</option>
+                <option value="2">BMW</option>
+                <option value="2.2">Mercedes-Benz</option>
+                <option value="2.5">Audi</option>
+                <option value="3">Porsche</option>
+                <option value="3.5">Ferrari</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Vehicle Year</label>
+              <select id="carYear" onchange="updateEstimate()">
+                <option value="">Select Year</option>
+                <option value="1">2024</option>
+                <option value="1">2023</option>
+                <option value="1">2022</option>
+                <option value="1.1">2021</option>
+                <option value="1.1">2020</option>
+                <option value="1.2">2019</option>
+                <option value="1.3">2018 &amp; Older</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Part Category</label>
+            <select id="partCat" onchange="updateEstimate()">
+              <option value="">Select Category</option>
+              <option value="engine">Engine Components</option>
+              <option value="brakes">Brakes &amp; Suspension</option>
+              <option value="electrical">Electrical &amp; Lighting</option>
+              <option value="body">Body &amp; Exterior</option>
+              <option value="ac">A/C &amp; Cooling</option>
+              <option value="tyres">Tyres &amp; Wheels</option>
+              <option value="filters">Filters &amp; Fluids</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Specific Part</label>
+            <select id="specificPart" onchange="updateEstimate()">
+              <option value="">Select Part</option>
+              <option value="80">Brake Pads (Set of 4)</option>
+              <option value="150">Rotors / Discs (Pair)</option>
+              <option value="40">Air Filter</option>
+              <option value="60">Oil Filter + Oil Change</option>
+              <option value="200">Spark Plugs (Full Set)</option>
+              <option value="350">Alternator</option>
+              <option value="280">Starter Motor</option>
+              <option value="500">Radiator Assembly</option>
+              <option value="120">Headlight Assembly</option>
+              <option value="90">Tail Light Assembly</option>
+              <option value="600">Suspension Strut (Pair)</option>
+              <option value="450">Control Arm</option>
+              <option value="750">A/C Compressor</option>
+              <option value="300">Timing Belt / Chain Kit</option>
+              <option value="1200">Catalytic Converter</option>
+              <option value="180">Battery (OEM)</option>
+            </select>
+          </div>
+
+          <div class="estimate-result" id="estimateResult">
+            <div class="estimate-placeholder">
+              <span>🔍</span>
+              <p>Select your vehicle details and part to see an instant estimate.</p>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" onclick="scrollToSection('appointment')">📋 Get Detailed Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Parts Quick Grid -->
+    <div class="popular-parts">
+      <h3>Quick Reference — Common Parts</h3>
+      <div class="parts-table-wrap">
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Budget Range</th>
+              <th>Labor</th>
+              <th>Total Est.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Brake Pads (Set of 4)</td><td>$60 – $150</td><td>$40</td><td>$100 – $190</td></tr>
+            <tr><td>Engine Oil Change (Synthetic)</td><td>$30 – $80</td><td>$20</td><td>$50 – $100</td></tr>
+            <tr><td>Air Filter</td><td>$20 – $60</td><td>$15</td><td>$35 – $75</td></tr>
+            <tr><td>Battery Replacement</td><td>$100 – $250</td><td>$25</td><td>$125 – $275</td></tr>
+            <tr><td>Timing Belt Kit</td><td>$150 – $400</td><td>$200</td><td>$350 – $600</td></tr>
+            <tr><td>Suspension Strut (Pair)</td><td>$300 – $700</td><td>$150</td><td>$450 – $850</td></tr>
+            <tr><td>A/C Compressor</td><td>$400 – $900</td><td>$200</td><td>$600 – $1,100</td></tr>
+            <tr><td>Alternator</td><td>$200 – $500</td><td>$100</td><td>$300 – $600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why AutoShield Pro</span>
+      <h2 class="section-title">The <span class="gradient-text">AutoShield</span> Difference</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1625047509252-ab38fb5c7343?w=500&q=80&auto=format&fit=crop" alt="Expert technician" />
+        <div class="why-body">
+          <div class="why-icon">👨‍🔧</div>
+          <h3>Expert Technicians</h3>
+          <p>ASE-certified mechanics with 10+ years of experience across all makes and models.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1565689002519-11e96ced8df3?w=500&q=80&auto=format&fit=crop" alt="Modern equipment" />
+        <div class="why-body">
+          <div class="why-icon">🔬</div>
+          <h3>Latest Equipment</h3>
+          <p>State-of-the-art diagnostic tools, paint depth gauges, and professional-grade machinery.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1612825173281-9a193378527e?w=500&q=80&auto=format&fit=crop" alt="Luxury interior" />
+        <div class="why-body">
+          <div class="why-icon">🏆</div>
+          <h3>Premium Products</h3>
+          <p>We use only industry-leading brands: Gyeon, IGL Coatings, Meguiar's & 3M.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1593642634402-b0eb5e2eebc9?w=500&q=80&auto=format&fit=crop" alt="Guarantee" />
+        <div class="why-body">
+          <div class="why-icon">🛡️</div>
+          <h3>Satisfaction Guarantee</h3>
+          <p>Not happy? We'll re-do the work. Zero compromise on quality, every single time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="section section-dark" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What Clients Say</span>
+      <h2 class="section-title">Customer <span class="gradient-text">Reviews</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"AutoShield Pro transformed my 5-year-old BMW completely. The paint correction and ceramic coating made it look better than new. Absolutely worth every penny!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MR</div>
+          <div><strong>Michael Rodriguez</strong><br/><small>BMW 5 Series Owner</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Booked the Ultimate Care package and was blown away. Free pickup, real-time WhatsApp updates, and my Range Rover came back absolutely gleaming. Highly recommend!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SC</div>
+          <div><strong>Sarah Chen</strong><br/><small>Range Rover Sport Owner</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Manage a fleet of 20 delivery vans. AutoShield Pro handles everything seamlessly — regular servicing, maintenance logs, the works. Pricing is fair and service is impeccable."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">JT</div>
+          <div><strong>James Thompson</strong><br/><small>Fleet Manager, LogiTech Corp</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ APPOINTMENT BOOKING ══════════ -->
+<section class="section" id="appointment">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Service Portal</span>
+      <h2 class="section-title">Book Your <span class="gradient-text">Appointment</span></h2>
+      <p class="section-sub">Schedule your service in under 2 minutes. We'll confirm within 1 hour.</p>
+    </div>
+
+    <div class="appointment-wrap">
+      <div class="appointment-info">
+        <div class="appt-img">
+          <img src="https://images.unsplash.com/photo-1521791055366-0d553872952f?w=600&q=80&auto=format&fit=crop" alt="Workshop reception" />
+        </div>
+        <div class="appt-details">
+          <div class="appt-detail-item">
+            <span class="appt-icon">⏰</span>
+            <div>
+              <strong>Operating Hours</strong>
+              <p>Mon – Sat: 8:00 AM – 7:00 PM<br/>Sunday: 9:00 AM – 5:00 PM</p>
+            </div>
+          </div>
+          <div class="appt-detail-item">
+            <span class="appt-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>AutoShield Pro, 42 Precision Drive,<br/>Industrial District, Suite 100</p>
+            </div>
+          </div>
+          <div class="appt-detail-item">
+            <span class="appt-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p>+1 (800) 555-AUTO<br/>WhatsApp: +1 (800) 555-2886</p>
+            </div>
+          </div>
+          <div class="appt-detail-item">
+            <span class="appt-icon">🚗</span>
+            <div>
+              <strong>Free Pickup & Drop</strong>
+              <p>Available within 15 km radius.<br/>Book 48 hours in advance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form-wrap">
+        <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Doe" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vehicle Make &amp; Model *</label>
+              <input type="text" id="vehicle" placeholder="e.g. BMW 5 Series 2022" required />
+            </div>
+            <div class="form-group">
+              <label>License Plate</label>
+              <input type="text" id="plate" placeholder="ABC-1234" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Service Required *</label>
+            <select id="serviceType" required>
+              <option value="">Select a Service</option>
+              <optgroup label="Maintenance Packages">
+                <option>Refresh Wash ($29)</option>
+                <option>Full Detail ($149)</option>
+                <option>Ultimate Care ($349)</option>
+                <option>Fleet Service (Custom)</option>
+              </optgroup>
+              <optgroup label="Ceramic Coating">
+                <option>Silver Shield – 1 Year ($499)</option>
+                <option>Gold Guard – 3 Year ($899)</option>
+                <option>Platinum Armor – 5 Year ($1,499)</option>
+              </optgroup>
+              <optgroup label="Repair & Parts">
+                <option>Engine Service</option>
+                <option>Brake &amp; Suspension</option>
+                <option>Electrical Repair</option>
+                <option>Tyre Change / Alignment</option>
+                <option>Spare Parts Replacement</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option>Inspection &amp; Diagnostics</option>
+                <option>Custom / Other (describe below)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" id="prefDate" required />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select id="prefTime" required>
+                <option value="">Select Time</option>
+                <option>8:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 12:00 PM</option>
+                <option>12:00 PM – 2:00 PM</option>
+                <option>2:00 PM – 4:00 PM</option>
+                <option>4:00 PM – 6:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pickup Required?</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pickup" value="yes" /> Yes, I need pickup & drop</label>
+              <label class="radio-label"><input type="radio" name="pickup" value="no" checked /> No, I'll bring it myself</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Notes / Concerns</label>
+            <textarea id="notes" rows="3" placeholder="Describe any specific issues or requests..."></textarea>
+          </div>
+
+          <div class="form-group consent-row">
+            <input type="checkbox" id="consent" required />
+            <label for="consent">I agree to AutoShield Pro's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+          </div>
+
+          <button type="submit" class="btn-primary full-width booking-submit">
+            📅 Confirm Appointment
+          </button>
+        </form>
+
+        <!-- Success Message (hidden by default) -->
+        <div class="booking-success" id="bookingSuccess" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h3>Appointment Confirmed!</h3>
+          <p>Thank you! We've received your booking. Our team will call you within <strong>1 hour</strong> to confirm the details.</p>
+          <div class="success-ref" id="successRef"></div>
+          <button class="btn-outline" onclick="resetForm()">Book Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT / FOOTER ══════════ -->
+<footer class="footer" id="contact">
+  <div class="footer-top">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">🛡️</span>
+          <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
+        </div>
+        <p>Premium auto detailing, ceramic coating, and complete vehicle care. Serving the city since 2009.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">YouTube</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Refresh Wash</a></li>
+          <li><a href="#services">Full Detail</a></li>
+          <li><a href="#services">Ultimate Care</a></li>
+          <li><a href="#ceramic">Ceramic Coating</a></li>
+          <li><a href="#parts">Spare Parts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li>📍 42 Precision Drive, Industrial District</li>
+          <li>📞 +1 (800) 555-AUTO</li>
+          <li>✉️ hello@autoshieldpro.com</li>
+          <li>⏰ Mon–Sat 8AM–7PM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AutoShield Pro. All rights reserved. | Built with ❤️ for car enthusiasts.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ BACK TO TOP ══════════ -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+// ═══════════════════════════════════════
+//   AutoShield Pro – Main JavaScript
+// ═══════════════════════════════════════
+
+/* ── Navbar Scroll Effect ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+/* ── Back to Top Button ── */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+
+/* ── Mobile Menu Toggle ── */
+function toggleMenu() {
+  const navLinks = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+  navLinks.classList.toggle('open');
+  hamburger.classList.toggle('active');
+}
+
+// Close menu when a nav link is clicked
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+  });
+});
+
+/* ── Smooth Scroll Helper ── */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+/* ── Set minimum date for appointment picker ── */
+window.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('prefDate');
+  if (dateInput) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split('T')[0];
+  }
+});
+
+/* ═══════════════════════════════════════
+   PARTS ESTIMATOR
+   ═══════════════════════════════════════ */
+
+const PARTS_DATA = {
+  engine: {
+    name: 'Engine Components',
+    laborRate: 1.4,
+  },
+  brakes: {
+    name: 'Brakes & Suspension',
+    laborRate: 1.3,
+  },
+  electrical: {
+    name: 'Electrical & Lighting',
+    laborRate: 1.5,
+  },
+  body: {
+    name: 'Body & Exterior',
+    laborRate: 1.2,
+  },
+  ac: {
+    name: 'A/C & Cooling',
+    laborRate: 1.4,
+  },
+  tyres: {
+    name: 'Tyres & Wheels',
+    laborRate: 1.1,
+  },
+  filters: {
+    name: 'Filters & Fluids',
+    laborRate: 1.1,
+  },
+};
+
+function updateEstimate() {
+  const makeMult = parseFloat(document.getElementById('carMake').value) || 0;
+  const partBase = parseFloat(document.getElementById('specificPart').value) || 0;
+  const catKey = document.getElementById('partCat').value;
+  const partLabel = document.getElementById('specificPart').options[document.getElementById('specificPart').selectedIndex]?.text || '';
+  const makeLabel = document.getElementById('carMake').options[document.getElementById('carMake').selectedIndex]?.text || '';
+
+  const resultDiv = document.getElementById('estimateResult');
+
+  if (!makeMult || !partBase || !catKey) {
+    resultDiv.innerHTML = `
+      <div class="estimate-placeholder">
+        <span>🔍</span>
+        <p>Select your vehicle details and part to see an instant estimate.</p>
+      </div>`;
+    return;
+  }
+
+  const catData = PARTS_DATA[catKey] || { laborRate: 1.2 };
+  const partsCost = Math.round(partBase * makeMult);
+  const laborCost = Math.round(partBase * (catData.laborRate - 1) * makeMult);
+  const tax = Math.round((partsCost + laborCost) * 0.08);
+  const total = partsCost + laborCost + tax;
+
+  resultDiv.innerHTML = `
+    <div class="estimate-output">
+      <h4>📋 Estimate for: ${makeLabel} – ${partLabel}</h4>
+      <div class="estimate-row">
+        <span class="label">Parts Cost</span>
+        <span class="value">$${partsCost.toLocaleString()}</span>
+      </div>
+      <div class="estimate-row">
+        <span class="label">Labor Charge</span>
+        <span class="value">$${laborCost.toLocaleString()}</span>
+      </div>
+      <div class="estimate-row">
+        <span class="label">Tax & Fees (8%)</span>
+        <span class="value">$${tax.toLocaleString()}</span>
+      </div>
+      <div class="estimate-row estimate-total">
+        <span class="label">Total Estimate</span>
+        <span class="value">$${total.toLocaleString()}</span>
+      </div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════
+   BOOKING FORM
+   ═══════════════════════════════════════ */
+
+function handleBooking(event) {
+  event.preventDefault();
+
+  const form = document.getElementById('bookingForm');
+  const success = document.getElementById('bookingSuccess');
+  const firstName = document.getElementById('firstName').value;
+  const service = document.getElementById('serviceType').value;
+  const date = document.getElementById('prefDate').value;
+  const time = document.getElementById('prefTime').value;
+
+  // Generate a ref number
+  const ref = 'ASP-' + Date.now().toString().slice(-6);
+
+  // Format date nicely
+  const dateFormatted = date ? new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  }) : '';
+
+  // Show success state
+  form.style.display = 'none';
+  success.style.display = 'block';
+
+  document.getElementById('successRef').innerHTML = `
+    <div style="text-align:left;">
+      <div style="margin-bottom:8px;">👤 <strong>${firstName}</strong></div>
+      <div style="margin-bottom:8px;">🛠 ${service}</div>
+      <div style="margin-bottom:8px;">📅 ${dateFormatted} · ${time}</div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code></div>
+    </div>`;
+
+  // Scroll to success
+  success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetForm() {
+  const form = document.getElementById('bookingForm');
+  const success = document.getElementById('bookingSuccess');
+  form.reset();
+  form.style.display = 'block';
+  success.style.display = 'none';
+
+  // Reset date min
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById('prefDate').min = tomorrow.toISOString().split('T')[0];
+}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL ANIMATION
+   ═══════════════════════════════════════ */
+
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.package-card, .tier-card, .why-card, .testimonial-card, .gallery-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', revealOnScroll);
+
+/* ── Active nav link on scroll ── */
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinks2 = document.querySelectorAll('.nav-links a');
+
+function setActiveNav() {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if (sectionTop <= 80) {
+      current = '#' + section.id;
+    }
+  });
+  navLinks2.forEach(link => {
+    link.style.color = '';
+    if (link.getAttribute('href') === current) {
+      link.style.color = 'var(--primary)';
+    }
+  });
+}
+
+window.addEventListener('scroll', setActiveNav, { passive: true });
