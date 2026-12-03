@@ -578,6 +578,36 @@ textarea { resize: vertical; min-height: 90px; }
 .back-to-top:hover { transform: translateY(-4px); }
 .back-to-top.visible { display: flex; }
 
+/* ══════════ 3D AUTOMOTIVE ANIMATIONS ══════════ */
+.package-card, .tier-card, .why-card, .gallery-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.package-card::after, .tier-card::after, .why-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 209, 102, 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.package-card:hover::after, .tier-card:hover::after, .why-card:hover::after {
+  opacity: 1;
+}
+
+@keyframes float3D {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-6px) rotateX(4deg); }
+}
+
+.hero-badge {
+  animation: fadeInDown 0.8s ease, float3D 4s ease-in-out infinite 1s;
+}
+
 /* ══════════ ANIMATIONS ══════════ */
 @keyframes fadeInDown {
   from { opacity: 0; transform: translateY(-20px); }

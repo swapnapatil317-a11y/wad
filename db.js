@@ -24,12 +24,12 @@ function initDatabase() {
 
   if (!localStorage.getItem(DB_KEYS.SERVICES)) {
     const defaultServices = [
-      { id: 'SRV-01', name: 'Refresh Wash', category: 'Maintenance', price: 29, duration: '45 mins', warranty: 'N/A' },
-      { id: 'SRV-02', name: 'Full Detail', category: 'Maintenance', price: 149, duration: '3 hours', warranty: '30 Days' },
-      { id: 'SRV-03', name: 'Ultimate Care', category: 'Maintenance', price: 349, duration: '6 hours', warranty: '1 Year' },
-      { id: 'SRV-04', name: 'Silver Shield Ceramic', category: 'Ceramic Coating', price: 499, duration: '1 Day', warranty: '1 Year' },
-      { id: 'SRV-05', name: 'Gold Guard Ceramic', category: 'Ceramic Coating', price: 899, duration: '2 Days', warranty: '3 Years' },
-      { id: 'SRV-06', name: 'Platinum Armor Ceramic', category: 'Ceramic Coating', price: 1499, duration: '3 Days', warranty: '5 Years' }
+      { id: 'SRV-01', name: 'Refresh Wash', category: 'Maintenance', price: 19, duration: '45 mins', warranty: 'N/A' },
+      { id: 'SRV-02', name: 'Full Detail', category: 'Maintenance', price: 79, duration: '3 hours', warranty: '30 Days' },
+      { id: 'SRV-03', name: 'Ultimate Care', category: 'Maintenance', price: 159, duration: '6 hours', warranty: '1 Year' },
+      { id: 'SRV-04', name: 'Silver Shield Ceramic', category: 'Ceramic Coating', price: 199, duration: '1 Day', warranty: '1 Year' },
+      { id: 'SRV-05', name: 'Gold Guard Ceramic', category: 'Ceramic Coating', price: 349, duration: '2 Days', warranty: '3 Years' },
+      { id: 'SRV-06', name: 'Platinum Armor Ceramic', category: 'Ceramic Coating', price: 549, duration: '3 Days', warranty: '5 Years' }
     ];
     localStorage.setItem(DB_KEYS.SERVICES, JSON.stringify(defaultServices));
   }

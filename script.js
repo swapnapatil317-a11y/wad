@@ -267,3 +267,31 @@ function setActiveNav() {
 }
 
 window.addEventListener('scroll', setActiveNav, { passive: true });
+
+/* ═══════════════════════════════════════
+   3D AUTOMOTIVE CARD TILT & SHEEN
+   ═══════════════════════════════════════ */
+function init3DTilt() {
+  const cards = document.querySelectorAll('.package-card, .tier-card, .why-card, .gallery-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -7;
+      const rotateY = ((x - centerX) / centerX) * 7;
+
+      card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    });
+  });
+}
+
+window.addEventListener('DOMContentLoaded', init3DTilt);
