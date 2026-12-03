@@ -118,4 +118,26 @@ function resetUserPassword(username, newPassword) {
   return { ok: true, message: 'Password updated in database! You can now log in.' };
 }
 
+// Dynamically update navbar: show Database link only for Admin, and update Login button
+function updateNavForAuth() {
+  const user = getCurrentUser();
+  const isAdmin = user && user.role === 'Admin';
+  const dbNav = document.getElementById('navDbLink');
+  if (dbNav) {
+    dbNav.style.display = isAdmin ? 'block' : 'none';
+  }
+  const loginBtn = document.getElementById('navLoginBtn');
+  if (loginBtn) {
+    if (user) {
+      loginBtn.textContent = isAdmin ? '🛡️ Admin' : '👤 ' + user.username;
+      loginBtn.href = 'login.html';
+    } else {
+      loginBtn.textContent = 'Login';
+      loginBtn.href = 'login.html';
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', updateNavForAuth);
+
 initDatabase();

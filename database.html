@@ -31,16 +31,23 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="estimator.html">Parts Estimator</a></li>
-      <li><a href="database.html" style="color:var(--primary);">Database</a></li>
-      <li><a href="login.html">Login</a></li>
+      <li id="navDbLink" style="display:none;"><a href="database.html" style="color:var(--primary);">Database</a></li>
+      
     </ul>
     <a href="index.html#appointment" class="nav-cta">Book Now</a>
+    <a href="login.html" class="nav-login-btn" id="navLoginBtn">Login</a>
     <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 <section class="db-section">
-  <div class="container">
+  <div class="container" id="adminGuard" style="display:none; text-align:center; padding:80px 24px;">
+    <div style="font-size:54px; margin-bottom:16px;">🔒</div>
+    <h2 style="font-family:var(--font-brand); margin-bottom:12px;">Admin Access <span class="gradient-text">Required</span></h2>
+    <p style="color:var(--text-muted); max-width:440px; margin:0 auto 28px;">Database tables, customer records, and API logs are confidential. Please log in with an Admin account to view this page.</p>
+    <a href="login.html" class="btn-primary">🔐 Go to Admin Login</a>
+  </div>
+  <div class="container" id="dbContent" style="display:none;">
     <div class="section-header" style="margin-bottom:40px;">
       <span class="section-tag">Relational Store</span>
       <h2 class="section-title">Database <span class="gradient-text">Tables &amp; Rows</span></h2>
@@ -104,6 +111,15 @@
   }
 
   function loadAllTables() {
+    const user = getCurrentUser();
+    if (!user || user.role !== 'Admin') {
+      document.getElementById('adminGuard').style.display = 'block';
+      document.getElementById('dbContent').style.display = 'none';
+      return;
+    }
+    document.getElementById('adminGuard').style.display = 'none';
+    document.getElementById('dbContent').style.display = 'block';
+
     const users = getTable(DB_KEYS.USERS);
     const appts = getTable(DB_KEYS.APPOINTMENTS);
     const services = getTable(DB_KEYS.SERVICES);

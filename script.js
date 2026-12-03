@@ -184,6 +184,18 @@ function handleBooking(event) {
   const smsHref = `sms:${encodeURIComponent(phone)}?body=${encodeURIComponent(summaryText)}`;
   const waHref = `https://wa.me/?text=${encodeURIComponent(summaryText)}`;
 
+  const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+  const isAdmin = currentUser && currentUser.role === 'Admin';
+  const adminActionsHtml = isAdmin ? `
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code> · Saved to Database ✅</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a href="${emailHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">📧 Send Email</a>
+        <a href="${smsHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">💬 Send SMS</a>
+        <a href="${waHref}" target="_blank" class="btn-outline" style="padding:8px 14px; font-size:12px;">📱 WhatsApp API</a>
+        <a href="database.html" class="btn-primary" style="padding:8px 14px; font-size:12px;">🗄️ View in DB</a>
+      </div>` : `
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code></div>`;
+
   // Show success state
   form.style.display = 'none';
   success.style.display = 'block';
@@ -193,13 +205,7 @@ function handleBooking(event) {
       <div style="margin-bottom:8px;">👤 <strong>${firstName} ${lastName}</strong> (${vehicle})</div>
       <div style="margin-bottom:8px;">🛠 ${service}</div>
       <div style="margin-bottom:8px;">📅 ${dateFormatted} · ${time}</div>
-      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code> · Saved to Database ✅</div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <a href="${emailHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">📧 Send Email</a>
-        <a href="${smsHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">💬 Send SMS</a>
-        <a href="${waHref}" target="_blank" class="btn-outline" style="padding:8px 14px; font-size:12px;">📱 WhatsApp API</a>
-        <a href="database.html" class="btn-primary" style="padding:8px 14px; font-size:12px;">🗄️ View in DB</a>
-      </div>
+      ${adminActionsHtml}
     </div>`;
 
   // Scroll to success
