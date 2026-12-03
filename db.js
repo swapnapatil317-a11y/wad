@@ -107,4 +107,15 @@ function logoutUser() {
   localStorage.removeItem(DB_KEYS.SESSION);
 }
 
+function resetUserPassword(username, newPassword) {
+  const users = getTable(DB_KEYS.USERS);
+  const idx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+  if (idx === -1) {
+    return { ok: false, message: 'Username not found in database.' };
+  }
+  users[idx].password = newPassword;
+  localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users));
+  return { ok: true, message: 'Password updated in database! You can now log in.' };
+}
+
 initDatabase();

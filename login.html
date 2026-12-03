@@ -78,7 +78,26 @@
           <label>Password *</label>
           <input type="password" id="loginPassword" placeholder="Enter password" required />
         </div>
-        <button type="submit" class="btn-primary full-width" style="margin-top:8px;">🔐 Login</button>
+        <div style="text-align:right; margin-bottom:14px;">
+          <a href="#" onclick="showForgotForm(event)" style="font-size:13px; color:var(--primary);">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn-primary full-width" style="margin-top:4px;">🔐 Login</button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotForm" onsubmit="handleForgot(event)" style="display:none;">
+        <div class="form-group">
+          <label>Username *</label>
+          <input type="text" id="forgotUsername" placeholder="Enter your username" required />
+        </div>
+        <div class="form-group">
+          <label>New Password *</label>
+          <input type="password" id="forgotPassword" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+        <button type="submit" class="btn-primary full-width" style="margin-top:8px;">🔄 Reset Password</button>
+        <div style="text-align:center; margin-top:14px;">
+          <a href="#" onclick="switchTab('login')" style="font-size:13px; color:var(--text-muted);">← Back to Login</a>
+        </div>
       </form>
 
       <!-- REGISTER FORM -->
@@ -101,12 +120,6 @@
         </div>
         <button type="submit" class="btn-primary full-width" style="margin-top:8px;">✨ Save User to Database</button>
       </form>
-
-      <div class="demo-creds">
-        <strong>Demo Credentials (Pre-seeded in DB):</strong><br/>
-        Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>Password@123</code><br/>
-        Username: <code>swapna</code> &nbsp;|&nbsp; Password: <code>Swapna@2026</code>
-      </div>
     </div>
   </div>
 </section>
@@ -121,6 +134,7 @@
     const msg = document.getElementById('authMessage');
     msg.className = 'auth-msg';
     msg.textContent = '';
+    document.getElementById('forgotForm').style.display = 'none';
     if (tab === 'login') {
       document.getElementById('loginForm').style.display = 'block';
       document.getElementById('registerForm').style.display = 'none';
@@ -131,6 +145,30 @@
       document.getElementById('registerForm').style.display = 'block';
       document.getElementById('tabLogin').classList.remove('active');
       document.getElementById('tabRegister').classList.add('active');
+    }
+  }
+
+  function showForgotForm(e) {
+    e.preventDefault();
+    const msg = document.getElementById('authMessage');
+    msg.className = 'auth-msg';
+    msg.textContent = '';
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('forgotForm').style.display = 'block';
+  }
+
+  function handleForgot(e) {
+    e.preventDefault();
+    const u = document.getElementById('forgotUsername').value.trim();
+    const p = document.getElementById('forgotPassword').value;
+    const res = resetUserPassword(u, p);
+    if (res.ok) {
+      showMsg('✅ ' + res.message, 'success');
+      document.getElementById('forgotForm').reset();
+      setTimeout(() => switchTab('login'), 1200);
+    } else {
+      showMsg(res.message, 'error');
     }
   }
 
