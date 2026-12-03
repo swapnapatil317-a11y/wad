@@ -1589,6 +1589,326 @@
   color: #000;
   transform: translateY(-1px);
 }
+
+/* ---------- MODERN ENQUIRY SECTION (#F8F7F4) ---------- */
+.main-content-layer {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-dark);
+}
+
+.enquiry-section {
+  background: #F8F7F4;
+  color: #181615;
+  padding: 96px 0;
+}
+
+.enquiry-section .section-tag {
+  background: rgba(217, 93, 57, 0.12);
+  border-color: rgba(217, 93, 57, 0.3);
+  color: #D95D39;
+}
+
+.enquiry-section .section-title {
+  color: #181615;
+}
+
+.enquiry-section .section-sub {
+  color: #6b6761;
+}
+
+.enquiry-split {
+  display: grid;
+  grid-template-columns: 65fr 35fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.enquiry-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E2DC;
+  border-radius: 12px;
+  padding: 36px;
+}
+
+.pill-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.enquiry-pill {
+  padding: 9px 18px;
+  border-radius: 50px;
+  border: 1px solid #DCD8D0;
+  background: #FFFFFF;
+  color: #4A4742;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enquiry-pill:hover {
+  border-color: #D95D39;
+  color: #D95D39;
+}
+
+.enquiry-pill.active {
+  background: #D95D39;
+  border-color: #D95D39;
+  color: #FFFFFF;
+}
+
+.enquiry-card .form-group label {
+  color: #4A4742;
+}
+
+.enquiry-card .form-group input,
+.enquiry-card .form-group select,
+.enquiry-card .form-group textarea {
+  background: #F8F7F4;
+  border: 1px solid #E2DFD9;
+  border-radius: 12px;
+  color: #181615;
+  padding: 13px 16px;
+}
+
+.enquiry-card .form-group input:focus,
+.enquiry-card .form-group select:focus,
+.enquiry-card .form-group textarea:focus {
+  border-color: #D95D39;
+  box-shadow: 0 0 0 3px rgba(217, 93, 57, 0.12);
+  background: #FFFFFF;
+}
+
+.enquiry-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.btn-enquiry-primary {
+  padding: 14px 24px;
+  background: #D95D39;
+  color: #FFFFFF;
+  border: 1px solid #D95D39;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-enquiry-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 93, 57, 0.28);
+  background: #c44e2c;
+}
+
+.btn-enquiry-whatsapp {
+  padding: 14px 20px;
+  background: transparent;
+  color: #181615;
+  border: 1px solid #181615;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-enquiry-whatsapp:hover {
+  background: #181615;
+  color: #FFFFFF;
+}
+
+.direct-contact-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.direct-contact-title {
+  font-family: var(--font-brand);
+  font-size: 16px;
+  color: #181615;
+  margin-bottom: 6px;
+}
+
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E5E2DC;
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-info-card:hover {
+  transform: translateY(-2px);
+  border-color: #D95D39;
+  box-shadow: 0 10px 24px rgba(24, 22, 21, 0.06);
+}
+
+.contact-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #F3EFE9;
+  color: #D95D39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-info-card strong {
+  display: block;
+  font-size: 13px;
+  color: #181615;
+}
+
+.contact-info-card span {
+  font-size: 13px;
+  color: #6b6761;
+}
+
+/* ---------- CURTAIN SCROLL-REVEAL FOOTER (#181615) ---------- */
+.curtain-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: #181615;
+  color: #FFFFFF;
+  padding: 72px 0 36px;
+}
+
+.footer-reveal-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.curtain-footer.in-view .footer-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-top-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+.footer-contact-lead p {
+  color: #A09D98;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.footer-contact-lead a.footer-email {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.footer-cta-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: #D95D39;
+  color: #FFFFFF;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-cta-btn:hover {
+  transform: translateY(-2px);
+  background: #e56b47;
+}
+
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav-col a {
+  color: #A09D98;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-nav-col a:hover {
+  color: #FFFFFF;
+}
+
+.footer-back-top {
+  padding: 12px 22px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-back-top:hover {
+  background: #FFFFFF;
+  color: #181615;
+}
+
+.footer-wordmark {
+  font-family: var(--font-brand);
+  font-size: clamp(36px, 9.5vw, 132px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-align: center;
+  color: #FFFFFF;
+  margin-bottom: 32px;
+  user-select: none;
+  transition-delay: 0.12s;
+}
+
+.footer-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #8E8B86;
+}
+
+@media (max-width: 900px) {
+  .enquiry-split { grid-template-columns: 1fr; }
+  .enquiry-actions { grid-template-columns: 1fr; }
+  .footer-top-row { grid-template-columns: 1fr; gap: 28px; }
+  .curtain-footer { position: relative; }
+}
 </style>
 </head>
 
@@ -2405,6 +2725,31 @@
 }
 window.addEventListener('scroll', update3DScrollCar, { passive: true });
 window.addEventListener('DOMContentLoaded', update3DScrollCar);
+let selectedEnquiryCategory = 'Service & Detailing';
+function selectEnquiryPill(btn, category) {
+  document.querySelectorAll('.enquiry-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  selectedEnquiryCategory = category;
+}
+function sendEnquiryViaWhatsApp() {
+  const name = (document.getElementById('firstName')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const email = (document.getElementById('email')?.value || '').trim();
+  const date = (document.getElementById('prefDate')?.value || '').trim();
+  const city = (document.getElementById('cityLocation')?.value || '').trim();
+  const notes = (document.getElementById('notes')?.value || '').trim();
+  const msg = `Hi AutoShield Pro! Enquiry [${selectedEnquiryCategory}]%0AName: ${name || 'N/A'}%0APhone: ${phone || 'N/A'}%0AEmail: ${email || 'N/A'}%0ADate: ${date || 'Flexible'}%0ALocation: ${city || 'N/A'}%0ACar/Details: ${notes || 'N/A'}`;
+  window.open(`https://wa.me/18005552886?text=${msg}`, '_blank');
+}
+function initFooterCurtainReveal() {
+  const footer = document.querySelector('.curtain-footer');
+  if (!footer) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) footer.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  obs.observe(footer);
+}
+window.addEventListener('DOMContentLoaded', initFooterCurtainReveal);
 </script>
   <script src="script.js">function update3DScrollCar() {
   const section = document.getElementById('services');
@@ -2422,6 +2767,31 @@ window.addEventListener('DOMContentLoaded', update3DScrollCar);
 }
 window.addEventListener('scroll', update3DScrollCar, { passive: true });
 window.addEventListener('DOMContentLoaded', update3DScrollCar);
+let selectedEnquiryCategory = 'Service & Detailing';
+function selectEnquiryPill(btn, category) {
+  document.querySelectorAll('.enquiry-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  selectedEnquiryCategory = category;
+}
+function sendEnquiryViaWhatsApp() {
+  const name = (document.getElementById('firstName')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const email = (document.getElementById('email')?.value || '').trim();
+  const date = (document.getElementById('prefDate')?.value || '').trim();
+  const city = (document.getElementById('cityLocation')?.value || '').trim();
+  const notes = (document.getElementById('notes')?.value || '').trim();
+  const msg = `Hi AutoShield Pro! Enquiry [${selectedEnquiryCategory}]%0AName: ${name || 'N/A'}%0APhone: ${phone || 'N/A'}%0AEmail: ${email || 'N/A'}%0ADate: ${date || 'Flexible'}%0ALocation: ${city || 'N/A'}%0ACar/Details: ${notes || 'N/A'}`;
+  window.open(`https://wa.me/18005552886?text=${msg}`, '_blank');
+}
+function initFooterCurtainReveal() {
+  const footer = document.querySelector('.curtain-footer');
+  if (!footer) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) footer.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  obs.observe(footer);
+}
+window.addEventListener('DOMContentLoaded', initFooterCurtainReveal);
 </script>
   <script>
     // ═══════════════════════════════════════
@@ -2679,6 +3049,31 @@ window.addEventListener('DOMContentLoaded', update3DScrollCar);
 }
 window.addEventListener('scroll', update3DScrollCar, { passive: true });
 window.addEventListener('DOMContentLoaded', update3DScrollCar);
+let selectedEnquiryCategory = 'Service & Detailing';
+function selectEnquiryPill(btn, category) {
+  document.querySelectorAll('.enquiry-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  selectedEnquiryCategory = category;
+}
+function sendEnquiryViaWhatsApp() {
+  const name = (document.getElementById('firstName')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const email = (document.getElementById('email')?.value || '').trim();
+  const date = (document.getElementById('prefDate')?.value || '').trim();
+  const city = (document.getElementById('cityLocation')?.value || '').trim();
+  const notes = (document.getElementById('notes')?.value || '').trim();
+  const msg = `Hi AutoShield Pro! Enquiry [${selectedEnquiryCategory}]%0AName: ${name || 'N/A'}%0APhone: ${phone || 'N/A'}%0AEmail: ${email || 'N/A'}%0ADate: ${date || 'Flexible'}%0ALocation: ${city || 'N/A'}%0ACar/Details: ${notes || 'N/A'}`;
+  window.open(`https://wa.me/18005552886?text=${msg}`, '_blank');
+}
+function initFooterCurtainReveal() {
+  const footer = document.querySelector('.curtain-footer');
+  if (!footer) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) footer.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  obs.observe(footer);
+}
+window.addEventListener('DOMContentLoaded', initFooterCurtainReveal);
 </script>
 </body>
 

@@ -323,3 +323,40 @@ function update3DScrollCar() {
 
 window.addEventListener('scroll', update3DScrollCar, { passive: true });
 window.addEventListener('DOMContentLoaded', update3DScrollCar);
+
+/* ═══════════════════════════════════════
+   ENQUIRY PILLS, WHATSAPP & CURTAIN FOOTER
+   ═══════════════════════════════════════ */
+let selectedEnquiryCategory = 'Service & Detailing';
+
+function selectEnquiryPill(btn, category) {
+  document.querySelectorAll('.enquiry-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  selectedEnquiryCategory = category;
+}
+
+function sendEnquiryViaWhatsApp() {
+  const name = (document.getElementById('firstName')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const email = (document.getElementById('email')?.value || '').trim();
+  const date = (document.getElementById('prefDate')?.value || '').trim();
+  const city = (document.getElementById('cityLocation')?.value || '').trim();
+  const notes = (document.getElementById('notes')?.value || '').trim();
+  const msg = `Hi AutoShield Pro! Enquiry [${selectedEnquiryCategory}]%0AName: ${name || 'N/A'}%0APhone: ${phone || 'N/A'}%0AEmail: ${email || 'N/A'}%0ADate: ${date || 'Flexible'}%0ALocation: ${city || 'N/A'}%0ACar/Details: ${notes || 'N/A'}`;
+  window.open(`https://wa.me/18005552886?text=${msg}`, '_blank');
+}
+
+function initFooterCurtainReveal() {
+  const footer = document.querySelector('.curtain-footer');
+  if (!footer) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        footer.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.12 });
+  obs.observe(footer);
+}
+
+window.addEventListener('DOMContentLoaded', initFooterCurtainReveal);
