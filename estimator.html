@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spare Parts Estimator – AutoShield Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="estimator.html" style="color:var(--primary);">Parts Estimator</a></li>
+      <li><a href="database.html">Database</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <a href="index.html#appointment" class="nav-cta">Book Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section section-dark" style="padding-top:120px;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Spare Parts</span>
+      <h2 class="section-title">Parts Cost <span class="gradient-text">Estimator</span></h2>
+      <p class="section-sub">Get an instant estimate for genuine OEM spare parts and save it to our database.</p>
+    </div>
+
+    <div class="estimator-wrap">
+      <div class="estimator-left">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80&auto=format&fit=crop" alt="Car parts" />
+        <div class="estimator-note">
+          <span>💡</span>
+          <p>All estimates are indicative and can be saved directly to the `estimates` table for your appointment.</p>
+        </div>
+      </div>
+
+      <div class="estimator-form-wrap">
+        <div class="estimator-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vehicle Make</label>
+              <select id="carMake" onchange="updateEstimate()">
+                <option value="">Select Make</option>
+                <option value="1">Toyota</option>
+                <option value="1.1">Honda</option>
+                <option value="1.2">Hyundai</option>
+                <option value="1.5">Kia</option>
+                <option value="2">BMW</option>
+                <option value="2.2">Mercedes-Benz</option>
+                <option value="2.5">Audi</option>
+                <option value="3">Porsche</option>
+                <option value="3.5">Ferrari</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Vehicle Year</label>
+              <select id="carYear" onchange="updateEstimate()">
+                <option value="">Select Year</option>
+                <option value="1">2024</option>
+                <option value="1">2023</option>
+                <option value="1">2022</option>
+                <option value="1.1">2021</option>
+                <option value="1.1">2020</option>
+                <option value="1.2">2019</option>
+                <option value="1.3">2018 &amp; Older</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Part Category</label>
+            <select id="partCat" onchange="updateEstimate()">
+              <option value="">Select Category</option>
+              <option value="engine">Engine Components</option>
+              <option value="brakes">Brakes &amp; Suspension</option>
+              <option value="electrical">Electrical &amp; Lighting</option>
+              <option value="body">Body &amp; Exterior</option>
+              <option value="ac">A/C &amp; Cooling</option>
+              <option value="tyres">Tyres &amp; Wheels</option>
+              <option value="filters">Filters &amp; Fluids</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Specific Part</label>
+            <select id="specificPart" onchange="updateEstimate()">
+              <option value="">Select Part</option>
+              <option value="80">Brake Pads (Set of 4)</option>
+              <option value="150">Rotors / Discs (Pair)</option>
+              <option value="40">Air Filter</option>
+              <option value="60">Oil Filter + Oil Change</option>
+              <option value="200">Spark Plugs (Full Set)</option>
+              <option value="350">Alternator</option>
+              <option value="280">Starter Motor</option>
+              <option value="500">Radiator Assembly</option>
+              <option value="120">Headlight Assembly</option>
+              <option value="90">Tail Light Assembly</option>
+              <option value="600">Suspension Strut (Pair)</option>
+              <option value="450">Control Arm</option>
+              <option value="750">A/C Compressor</option>
+              <option value="300">Timing Belt / Chain Kit</option>
+              <option value="1200">Catalytic Converter</option>
+              <option value="180">Battery (OEM)</option>
+            </select>
+          </div>
+
+          <div class="estimate-result" id="estimateResult">
+            <div class="estimate-placeholder">
+              <span>🔍</span>
+              <p>Select your vehicle details and part to see an instant estimate.</p>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-primary" style="flex:1;" onclick="saveCurrentEstimate()">💾 Save Estimate to DB</button>
+            <a href="index.html#appointment" class="btn-outline" style="flex:1;text-align:center;">📋 Book Service</a>
+          </div>
+          <p id="saveEstMsg" style="margin-top:12px;font-size:13px;color:#4ade80;display:none;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="db.js"></script>
+<script src="script.js"></script>
+<script>
+  let lastEstimate = null;
+  const origUpdate = updateEstimate;
+  updateEstimate = function() {
+    origUpdate();
+    const makeMult = parseFloat(document.getElementById('carMake').value) || 0;
+    const partBase = parseFloat(document.getElementById('specificPart').value) || 0;
+    const catKey = document.getElementById('partCat').value;
+    if (!makeMult || !partBase || !catKey) { lastEstimate = null; return; }
+    const catData = PARTS_DATA[catKey] || { laborRate: 1.2 };
+    const partsCost = Math.round(partBase * makeMult);
+    const laborCost = Math.round(partBase * (catData.laborRate - 1) * makeMult);
+    const tax = Math.round((partsCost + laborCost) * 0.08);
+    lastEstimate = {
+      id: 'EST-' + Date.now().toString().slice(-4),
+      make: document.getElementById('carMake').options[document.getElementById('carMake').selectedIndex].text,
+      part: document.getElementById('specificPart').options[document.getElementById('specificPart').selectedIndex].text,
+      partsCost,
+      laborCost,
+      tax,
+      total: partsCost + laborCost + tax,
+      date: new Date().toISOString().split('T')[0]
+    };
+  };
+
+  function saveCurrentEstimate() {
+    const msg = document.getElementById('saveEstMsg');
+    if (!lastEstimate) {
+      msg.style.display = 'block';
+      msg.style.color = '#ff8080';
+      msg.textContent = 'Please select all fields first.';
+      return;
+    }
+    saveToTable(DB_KEYS.ESTIMATES, lastEstimate);
+    msg.style.display = 'block';
+    msg.style.color = '#4ade80';
+    msg.textContent = '✅ Estimate ' + lastEstimate.id + ' saved to database! View it on the Database page.';
+  }
+</script>
+</body>
+</html>

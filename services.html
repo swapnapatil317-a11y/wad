@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Ceramic Coating – AutoShield Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" style="color:var(--primary);">Services</a></li>
+      <li><a href="estimator.html">Parts Estimator</a></li>
+      <li><a href="database.html">Database</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <a href="index.html#appointment" class="nav-cta">Book Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:120px;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Packages</span>
+      <h2 class="section-title">Maintenance <span class="gradient-text">Packages</span></h2>
+      <p class="section-sub">Choose the right care plan for your vehicle — from quick refreshes to comprehensive overhauls.</p>
+    </div>
+
+    <div class="packages-grid">
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="Basic wash" />
+          <div class="package-badge basic">BASIC</div>
+        </div>
+        <div class="package-body">
+          <h3>Refresh Wash</h3>
+          <p class="pkg-price">Starting at <strong>$29</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Exterior Hand Wash</li>
+            <li>✅ Interior Vacuum</li>
+            <li>✅ Dashboard Wipe</li>
+            <li>✅ Tyre Dressing</li>
+            <li>✅ Window Clean</li>
+          </ul>
+          <a href="index.html#appointment" class="pkg-btn" style="display:block;text-align:center;">Select Plan</a>
+        </div>
+      </div>
+
+      <div class="package-card featured">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" alt="Detailing" />
+          <div class="package-badge standard">POPULAR ★</div>
+        </div>
+        <div class="package-body">
+          <h3>Full Detail</h3>
+          <p class="pkg-price">Starting at <strong>$149</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Exterior Hand Wash</li>
+            <li>✅ Clay Bar Treatment</li>
+            <li>✅ Single Stage Polish</li>
+            <li>✅ Interior Deep Clean</li>
+            <li>✅ Engine Bay Clean</li>
+          </ul>
+          <a href="index.html#appointment" class="pkg-btn btn-gold" style="display:block;text-align:center;">Select Plan</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80&auto=format&fit=crop" alt="Premium car" />
+          <div class="package-badge premium">PREMIUM</div>
+        </div>
+        <div class="package-body">
+          <h3>Ultimate Care</h3>
+          <p class="pkg-price">Starting at <strong>$349</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Full Detail Package</li>
+            <li>✅ Multi-Stage Paint Correction</li>
+            <li>✅ Ceramic Sealant Layer</li>
+            <li>✅ Headlight Restoration</li>
+            <li>✅ 1-Year Protection</li>
+          </ul>
+          <a href="index.html#appointment" class="pkg-btn" style="display:block;text-align:center;">Select Plan</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <div class="package-img-wrap">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80&auto=format&fit=crop" alt="Mechanic" />
+          <div class="package-badge fleet">FLEET</div>
+        </div>
+        <div class="package-body">
+          <h3>Fleet Service</h3>
+          <p class="pkg-price">Starting at <strong>$89/vehicle</strong></p>
+          <ul class="pkg-features">
+            <li>✅ Dedicated Account Manager</li>
+            <li>✅ Priority Scheduling</li>
+            <li>✅ Full Maintenance Log</li>
+            <li>✅ Oil &amp; Fluid Changes</li>
+            <li>✅ Bulk Discounts</li>
+          </ul>
+          <a href="index.html#appointment" class="pkg-btn" style="display:block;text-align:center;">Select Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Advanced Protection</span>
+      <h2 class="section-title">Ceramic Coating <span class="gradient-text">Tiers</span></h2>
+    </div>
+    <div class="ceramic-tiers">
+      <div class="tier-card tier-silver">
+        <div class="tier-icon">🥈</div>
+        <h3>Silver Shield</h3>
+        <div class="tier-duration">1 Year Protection</div>
+        <div class="tier-price">$499</div>
+        <ul class="tier-list">
+          <li>1 Layer Ceramic Coating</li>
+          <li>Basic Paint Decontamination</li>
+          <li>Hydrophobic Protection</li>
+        </ul>
+        <div class="tier-warranty">1-Year Warranty Included</div>
+        <a href="index.html#appointment" class="tier-btn" style="display:block;">Get Quote</a>
+      </div>
+
+      <div class="tier-card tier-gold featured-tier">
+        <div class="tier-label">BEST VALUE</div>
+        <div class="tier-icon">🥇</div>
+        <h3>Gold Guard</h3>
+        <div class="tier-duration">3 Year Protection</div>
+        <div class="tier-price">$899</div>
+        <ul class="tier-list">
+          <li>2 Layers Ceramic Coating</li>
+          <li>Full Paint Correction</li>
+          <li>Swirl Mark Removal</li>
+        </ul>
+        <div class="tier-warranty">3-Year Warranty Included</div>
+        <a href="index.html#appointment" class="tier-btn tier-btn-gold" style="display:block;">Get Quote</a>
+      </div>
+
+      <div class="tier-card tier-platinum">
+        <div class="tier-icon">💎</div>
+        <h3>Platinum Armor</h3>
+        <div class="tier-duration">5 Year Protection</div>
+        <div class="tier-price">$1,499</div>
+        <ul class="tier-list">
+          <li>3 Layers Premium Ceramic</li>
+          <li>Glass &amp; Alloy Coating</li>
+          <li>Graphene Booster Layer</li>
+        </ul>
+        <div class="tier-warranty">5-Year Warranty Included</div>
+        <a href="index.html#appointment" class="tier-btn" style="display:block;">Get Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

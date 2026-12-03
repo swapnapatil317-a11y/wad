@@ -146,7 +146,11 @@ function handleBooking(event) {
 
   const form = document.getElementById('bookingForm');
   const success = document.getElementById('bookingSuccess');
-  const firstName = document.getElementById('firstName').value;
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const vehicle = document.getElementById('vehicle').value.trim();
   const service = document.getElementById('serviceType').value;
   const date = document.getElementById('prefDate').value;
   const time = document.getElementById('prefTime').value;
@@ -154,10 +158,31 @@ function handleBooking(event) {
   // Generate a ref number
   const ref = 'ASP-' + Date.now().toString().slice(-6);
 
+  // Save to Database (appointments table) if db.js is loaded
+  if (typeof saveToTable === 'function' && typeof DB_KEYS !== 'undefined') {
+    saveToTable(DB_KEYS.APPOINTMENTS, {
+      ref,
+      customer: `${firstName} ${lastName}`.trim(),
+      email,
+      phone,
+      vehicle,
+      service,
+      date,
+      time,
+      status: 'Confirmed'
+    });
+  }
+
   // Format date nicely
   const dateFormatted = date ? new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   }) : '';
+
+  // Build Email & SMS/WhatsApp API Links
+  const summaryText = `AutoShield Pro Booking Confirmed! Ref: ${ref} | Customer: ${firstName} ${lastName} | Vehicle: ${vehicle} | Service: ${service} | Date: ${dateFormatted} (${time})`;
+  const emailHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('AutoShield Pro Booking Confirmation - ' + ref)}&body=${encodeURIComponent(summaryText)}`;
+  const smsHref = `sms:${encodeURIComponent(phone)}?body=${encodeURIComponent(summaryText)}`;
+  const waHref = `https://wa.me/?text=${encodeURIComponent(summaryText)}`;
 
   // Show success state
   form.style.display = 'none';
@@ -165,10 +190,16 @@ function handleBooking(event) {
 
   document.getElementById('successRef').innerHTML = `
     <div style="text-align:left;">
-      <div style="margin-bottom:8px;">👤 <strong>${firstName}</strong></div>
+      <div style="margin-bottom:8px;">👤 <strong>${firstName} ${lastName}</strong> (${vehicle})</div>
       <div style="margin-bottom:8px;">🛠 ${service}</div>
       <div style="margin-bottom:8px;">📅 ${dateFormatted} · ${time}</div>
-      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code></div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code> · Saved to Database ✅</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a href="${emailHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">📧 Send Email</a>
+        <a href="${smsHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">💬 Send SMS</a>
+        <a href="${waHref}" target="_blank" class="btn-outline" style="padding:8px 14px; font-size:12px;">📱 WhatsApp API</a>
+        <a href="database.html" class="btn-primary" style="padding:8px 14px; font-size:12px;">🗄️ View in DB</a>
+      </div>
     </div>`;
 
   // Scroll to success

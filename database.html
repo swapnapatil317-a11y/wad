@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Tables &amp; Rows – AutoShield Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .db-section { padding: 110px 0 80px; }
+    .db-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .db-stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; text-align: center; }
+    .db-stat-num { font-family: var(--font-brand); font-size: 30px; color: var(--primary); font-weight: 700; }
+    .db-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .db-table-block { margin-bottom: 44px; }
+    .db-table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .db-table-header h3 { font-family: var(--font-brand); font-size: 20px; color: var(--primary); }
+    .db-schema-badge { font-size: 12px; background: rgba(232,160,32,0.12); border: 1px solid rgba(232,160,32,0.3); color: var(--primary); padding: 4px 12px; border-radius: 50px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="estimator.html">Parts Estimator</a></li>
+      <li><a href="database.html" style="color:var(--primary);">Database</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <a href="index.html#appointment" class="nav-cta">Book Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="db-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px;">
+      <span class="section-tag">Relational Store</span>
+      <h2 class="section-title">Database <span class="gradient-text">Tables &amp; Rows</span></h2>
+      <p class="section-sub">Live inspection of all tables (`users`, `appointments`, `services`, `estimates`) stored in the browser database.</p>
+    </div>
+
+    <div class="db-stats" id="dbStats"></div>
+
+    <div class="db-table-block">
+      <div class="db-table-header">
+        <h3>1. Table: <code>users</code></h3>
+        <span class="db-schema-badge">Columns: id, username, password, fullName, email, role, createdAt</span>
+      </div>
+      <div class="parts-table-wrap"><table class="parts-table" id="usersTable"></table></div>
+    </div>
+
+    <div class="db-table-block">
+      <div class="db-table-header">
+        <h3>2. Table: <code>appointments</code></h3>
+        <span class="db-schema-badge">Columns: ref, customer, email, phone, vehicle, service, date, time, status</span>
+      </div>
+      <div class="parts-table-wrap"><table class="parts-table" id="appointmentsTable"></table></div>
+    </div>
+
+    <div class="db-table-block">
+      <div class="db-table-header">
+        <h3>3. Table: <code>services</code></h3>
+        <span class="db-schema-badge">Columns: id, name, category, price, duration, warranty</span>
+      </div>
+      <div class="parts-table-wrap"><table class="parts-table" id="servicesTable"></table></div>
+    </div>
+
+    <div class="db-table-block">
+      <div class="db-table-header">
+        <h3>4. Table: <code>estimates</code></h3>
+        <span class="db-schema-badge">Columns: id, make, part, partsCost, laborCost, tax, total, date</span>
+      </div>
+      <div class="parts-table-wrap"><table class="parts-table" id="estimatesTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<script src="db.js"></script>
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function renderTable(tableId, rows) {
+    const el = document.getElementById(tableId);
+    if (!rows.length) {
+      el.innerHTML = '<tbody><tr><td style="padding:20px;color:var(--text-muted);">No rows found.</td></tr></tbody>';
+      return;
+    }
+    const cols = Object.keys(rows[0]);
+    const thead = '<thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead>';
+    const tbody = '<tbody>' + rows.map(r =>
+      '<tr>' + cols.map(c => `<td>${r[c]}</td>`).join('') + '</tr>'
+    ).join('') + '</tbody>';
+    el.innerHTML = thead + tbody;
+  }
+
+  function loadAllTables() {
+    const users = getTable(DB_KEYS.USERS);
+    const appts = getTable(DB_KEYS.APPOINTMENTS);
+    const services = getTable(DB_KEYS.SERVICES);
+    const estimates = getTable(DB_KEYS.ESTIMATES);
+
+    document.getElementById('dbStats').innerHTML = `
+      <div class="db-stat-card"><div class="db-stat-num">${users.length}</div><div class="db-stat-label">Users Rows</div></div>
+      <div class="db-stat-card"><div class="db-stat-num">${appts.length}</div><div class="db-stat-label">Appointments Rows</div></div>
+      <div class="db-stat-card"><div class="db-stat-num">${services.length}</div><div class="db-stat-label">Services Rows</div></div>
+      <div class="db-stat-card"><div class="db-stat-num">${estimates.length}</div><div class="db-stat-label">Estimates Rows</div></div>
+    `;
+
+    renderTable('usersTable', users);
+    renderTable('appointmentsTable', appts);
+    renderTable('servicesTable', services);
+    renderTable('estimatesTable', estimates);
+  }
+
+  loadAllTables();
+</script>
+</body>
+</html>
