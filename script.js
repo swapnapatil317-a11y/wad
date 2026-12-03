@@ -295,3 +295,25 @@ function init3DTilt() {
 }
 
 window.addEventListener('DOMContentLoaded', init3DTilt);
+
+/* ── 3D Scroll-Pull Car Background ── */
+function update3DScrollCar() {
+  const section = document.getElementById('services');
+  const bgCar = document.getElementById('servicesBgCar');
+  if (!section || !bgCar) return;
+  const img = bgCar.querySelector('img');
+  if (!img) return;
+
+  const rect = section.getBoundingClientRect();
+  const winH = window.innerHeight;
+  // Progress 0 (entering bottom) -> 1 (leaving top)
+  const progress = Math.min(1, Math.max(0, (winH - rect.top) / (winH + rect.height)));
+  const scale = 1.0 + progress * 0.28;
+  const rotateX = (0.5 - progress) * 10;
+  const translateY = (progress - 0.5) * -50;
+
+  img.style.transform = `perspective(1200px) translateY(${translateY}px) scale(${scale}) rotateX(${rotateX}deg)`;
+}
+
+window.addEventListener('scroll', update3DScrollCar, { passive: true });
+window.addEventListener('DOMContentLoaded', update3DScrollCar);
