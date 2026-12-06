@@ -343,7 +343,7 @@ function sendEnquiryViaWhatsApp() {
   const city = (document.getElementById('cityLocation')?.value || '').trim();
   const notes = (document.getElementById('notes')?.value || '').trim();
   const msg = `Hi AutoShield Pro! Enquiry [${selectedEnquiryCategory}]%0AName: ${name || 'N/A'}%0APhone: ${phone || 'N/A'}%0AEmail: ${email || 'N/A'}%0ADate: ${date || 'Flexible'}%0ALocation: ${city || 'N/A'}%0ACar/Details: ${notes || 'N/A'}`;
-  window.open(`https://wa.me/18005552886?text=${msg}`, '_blank');
+  window.open(`https://wa.me/919591999081?text=${msg}`, '_blank');
 }
 
 function initFooterCurtainReveal() {
