@@ -191,11 +191,11 @@
     msg.className = 'auth-msg ' + type;
   }
 
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault();
     const u = document.getElementById('loginUsername').value.trim();
     const p = document.getElementById('loginPassword').value;
-    const res = loginUser(u, p);
+    const res = await loginUserAsync(u, p);
     if (res.ok) {
       updateNavForAuth();
       renderSession();
@@ -204,7 +204,7 @@
     }
   }
 
-  function handleRegister(e) {
+  async function handleRegister(e) {
     e.preventDefault();
     const fullName = document.getElementById('regFullName').value.trim();
     const email = document.getElementById('regEmail').value.trim();
@@ -245,7 +245,7 @@
       return;
     }
 
-    const res = registerUser(username, password, fullName, email);
+    const res = await registerUserAsync(username, password, fullName, email);
     if (res.ok) {
       pendingRegOtp = null;
       document.getElementById('regOtpStep').style.display = 'none';
@@ -258,10 +258,10 @@
     }
   }
 
-  function handleForgot(e) {
+  async function handleForgot(e) {
     e.preventDefault();
     const u = document.getElementById('forgotUsername').value.trim();
-    const users = getTable(DB_KEYS.USERS);
+    const users = await fetchTable(DB_KEYS.USERS);
     const found = users.find(usr => usr.username.toLowerCase() === u.toLowerCase() || usr.email.toLowerCase() === u.toLowerCase());
 
     if (!found) {
@@ -307,7 +307,7 @@
       return;
     }
 
-    const res = resetUserPassword(found.username, newPass);
+    const res = await resetUserPasswordAsync(found.username, newPass);
     if (res.ok) {
       pendingForgotOtp = null;
       showMsg('✅ ' + res.message, 'success');

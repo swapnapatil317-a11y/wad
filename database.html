@@ -110,7 +110,7 @@
     el.innerHTML = thead + tbody;
   }
 
-  function loadAllTables() {
+  async function loadAllTables() {
     const user = getCurrentUser();
     if (!user || user.role !== 'Admin') {
       document.getElementById('adminGuard').style.display = 'block';
@@ -120,10 +120,12 @@
     document.getElementById('adminGuard').style.display = 'none';
     document.getElementById('dbContent').style.display = 'block';
 
-    const users = getTable(DB_KEYS.USERS);
-    const appts = getTable(DB_KEYS.APPOINTMENTS);
-    const services = getTable(DB_KEYS.SERVICES);
-    const estimates = getTable(DB_KEYS.ESTIMATES);
+    const [users, appts, services, estimates] = await Promise.all([
+      fetchTable(DB_KEYS.USERS),
+      fetchTable(DB_KEYS.APPOINTMENTS),
+      fetchTable(DB_KEYS.SERVICES),
+      fetchTable(DB_KEYS.ESTIMATES)
+    ]);
 
     document.getElementById('dbStats').innerHTML = `
       <div class="db-stat-card"><div class="db-stat-num">${users.length}</div><div class="db-stat-label">Users Rows</div></div>
