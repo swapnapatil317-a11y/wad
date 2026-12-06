@@ -128,18 +128,7 @@
           <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required />
         </div>
 
-        <div id="regOtpStep" style="display:none;">
-          <div class="otp-box">
-            <small id="regOtpHint"></small>
-            <div class="form-group" style="margin-bottom:8px;">
-              <label>Enter 6-Digit Gmail Verification OTP *</label>
-              <input type="text" id="regOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" />
-            </div>
-            <a href="https://mail.google.com" target="_blank" style="font-size:12px; color:var(--primary);">↗ Open Gmail Inbox</a>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-primary full-width" id="regSubmitBtn" style="margin-top:8px;">📧 Verify Gmail &amp; Create Account</button>
+        <button type="submit" class="btn-primary full-width" id="regSubmitBtn" style="margin-top:8px;">✨ Create Account</button>
       </form>
     </div>
   </div>
@@ -211,48 +200,11 @@
     const username = document.getElementById('regUsername').value.trim();
     const password = document.getElementById('regPassword').value;
 
-    if (!pendingRegOtp) {
-      pendingRegOtp = Math.floor(100000 + Math.random() * 900000).toString();
-      document.getElementById('regOtpStep').style.display = 'block';
-      document.getElementById('regOtpHint').innerHTML = `Sending 6-digit OTP to <strong>${email}</strong>...`;
-      document.getElementById('regSubmitBtn').textContent = '✅ Verify OTP & Save to Database';
-
-      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'AutoShield Pro - Gmail Verification OTP',
-          name: fullName,
-          username: username,
-          otp: pendingRegOtp,
-          message: `Your AutoShield Pro verification OTP is: ${pendingRegOtp}`
-        })
-      })
-      .then(r => r.json())
-      .then(() => {
-        document.getElementById('regOtpHint').innerHTML = `✅ Verification OTP sent to <strong>${email}</strong>! Check your Gmail inbox (or Spam).`;
-        showMsg('OTP email sent to ' + email + '! Enter the 6-digit code below.', 'success');
-      })
-      .catch(() => {
-        document.getElementById('regOtpHint').innerHTML = `OTP generated for <strong>${email}</strong> (Offline/Fallback OTP: <code>${pendingRegOtp}</code>)`;
-      });
-      return;
-    }
-
-    const enteredOtp = document.getElementById('regOtpInput').value.trim();
-    if (enteredOtp !== pendingRegOtp) {
-      showMsg('❌ Invalid OTP. Please check your Gmail verification code.', 'error');
-      return;
-    }
-
     const res = await registerUserAsync(username, password, fullName, email);
     if (res.ok) {
-      pendingRegOtp = null;
-      document.getElementById('regOtpStep').style.display = 'none';
-      document.getElementById('regSubmitBtn').textContent = '📧 Verify Gmail & Create Account';
-      showMsg('✅ Gmail verified & user "' + username + '" saved to database! You can now log in.', 'success');
+      showMsg('✅ Account "' + username + '" created & saved to Supabase! You can now log in.', 'success');
       document.getElementById('registerForm').reset();
-      setTimeout(() => switchTab('login'), 1400);
+      setTimeout(() => switchTab('login'), 1200);
     } else {
       showMsg(res.message, 'error');
     }
