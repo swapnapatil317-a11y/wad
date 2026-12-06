@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spare Parts Estimator – AutoShield Pro</title>
+  <title>Spare Parts Estimator â€“ AutoShield Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
@@ -13,7 +13,7 @@
 <nav class="navbar scrolled" id="navbar">
   <div class="nav-container">
     <a href="index.html" class="logo">
-      <span class="logo-icon">🛡️</span>
+      <span class="logo-icon">ðŸ›¡ï¸</span>
       <span class="logo-text">AutoShield<span class="logo-accent">Pro</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -41,7 +41,7 @@
       <div class="estimator-left">
         <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80&auto=format&fit=crop" alt="Car parts" />
         <div class="estimator-note">
-          <span>💡</span>
+          <span>ðŸ’¡</span>
           <p>All estimates are indicative and can be saved directly to the `estimates` table for your appointment.</p>
         </div>
       </div>
@@ -118,14 +118,14 @@
 
           <div class="estimate-result" id="estimateResult">
             <div class="estimate-placeholder">
-              <span>🔍</span>
+              <span>ðŸ”</span>
               <p>Select your vehicle details and part to see an instant estimate.</p>
             </div>
           </div>
 
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="btn-primary" style="flex:1;" onclick="saveCurrentEstimate()">💾 Save Estimate to DB</button>
-            <a href="index.html#appointment" class="btn-outline" style="flex:1;text-align:center;">📋 Book Service</a>
+            <button class="btn-primary" style="flex:1;" onclick="saveCurrentEstimate()">ðŸ’¾ Save Estimate to DB</button>
+            <a href="index.html#appointment" class="btn-outline" style="flex:1;text-align:center;">ðŸ“‹ Book Service</a>
           </div>
           <p id="saveEstMsg" style="margin-top:12px;font-size:13px;color:#4ade80;display:none;"></p>
         </div>
@@ -172,7 +172,7 @@
     saveToTable(DB_KEYS.ESTIMATES, lastEstimate);
     msg.style.display = 'block';
     msg.style.color = '#4ade80';
-    msg.textContent = '✅ Estimate ' + lastEstimate.id + ' saved to database! View it on the Database page.';
+    msg.textContent = 'âœ… Estimate ' + lastEstimate.id + ' saved to database! View it on the Database page.';
   }
 </script>
 </body>

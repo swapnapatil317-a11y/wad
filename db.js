@@ -1,6 +1,6 @@
-// ═══════════════════════════════════════
-//   AutoShield Pro – Supabase + Local DB (db.js)
-// ═══════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+//   AutoShield Pro â€“ Supabase + Local DB (db.js)
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 const SUPABASE_URL = 'https://zdvxbwghzxjfwhbexryu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_PjDrG005SiYwJMa_BHIEnw_ux1XQcym';
@@ -132,7 +132,7 @@ function updateNavForAuth() {
   if (dbNav) dbNav.style.display = isAdmin ? 'block' : 'none';
   const loginBtn = document.getElementById('navLoginBtn');
   if (loginBtn) {
-    loginBtn.textContent = user ? (isAdmin ? '🛡️ Admin' : '👤 ' + user.username) : 'Login';
+    loginBtn.textContent = user ? (isAdmin ? 'ðŸ›¡ï¸ Admin' : 'ðŸ‘¤ ' + user.username) : 'Login';
     loginBtn.href = 'login.html';
   }
 }

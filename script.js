@@ -1,8 +1,8 @@
-// ═══════════════════════════════════════
-//   AutoShield Pro – Main JavaScript
-// ═══════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+//   AutoShield Pro â€“ Main JavaScript
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
-/* ── Navbar Scroll Effect ── */
+/* â”€â”€ Navbar Scroll Effect â”€â”€ */
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 60) {
@@ -12,7 +12,7 @@ window.addEventListener('scroll', () => {
   }
 });
 
-/* ── Back to Top Button ── */
+/* â”€â”€ Back to Top Button â”€â”€ */
 const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 400) {
@@ -22,7 +22,7 @@ window.addEventListener('scroll', () => {
   }
 });
 
-/* ── Mobile Menu Toggle ── */
+/* â”€â”€ Mobile Menu Toggle â”€â”€ */
 function toggleMenu() {
   const navLinks = document.getElementById('navLinks');
   const hamburger = document.getElementById('hamburger');
@@ -38,7 +38,7 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   });
 });
 
-/* ── Smooth Scroll Helper ── */
+/* â”€â”€ Smooth Scroll Helper â”€â”€ */
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
@@ -46,7 +46,7 @@ function scrollToSection(id) {
   }
 }
 
-/* ── Set minimum date for appointment picker ── */
+/* â”€â”€ Set minimum date for appointment picker â”€â”€ */
 window.addEventListener('DOMContentLoaded', () => {
   const dateInput = document.getElementById('prefDate');
   if (dateInput) {
@@ -56,9 +56,9 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ═══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    PARTS ESTIMATOR
-   ═══════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const PARTS_DATA = {
   engine: {
@@ -103,7 +103,7 @@ function updateEstimate() {
   if (!makeMult || !partBase || !catKey) {
     resultDiv.innerHTML = `
       <div class="estimate-placeholder">
-        <span>🔍</span>
+        <span>ðŸ”</span>
         <p>Select your vehicle details and part to see an instant estimate.</p>
       </div>`;
     return;
@@ -117,7 +117,7 @@ function updateEstimate() {
 
   resultDiv.innerHTML = `
     <div class="estimate-output">
-      <h4>📋 Estimate for: ${makeLabel} – ${partLabel}</h4>
+      <h4>ðŸ“‹ Estimate for: ${makeLabel} â€“ ${partLabel}</h4>
       <div class="estimate-row">
         <span class="label">Parts Cost</span>
         <span class="value">?${partsCost.toLocaleString('en-IN')}</span>
@@ -137,9 +137,9 @@ function updateEstimate() {
     </div>`;
 }
 
-/* ═══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    BOOKING FORM
-   ═══════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function handleBooking(event) {
   event.preventDefault();
@@ -187,12 +187,12 @@ function handleBooking(event) {
   const currentUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
   const isAdmin = currentUser && currentUser.role === 'Admin';
   const adminActionsHtml = isAdmin ? `
-      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code> · Saved to Database ✅</div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code> Â· Saved to Database âœ…</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <a href="${emailHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">📧 Send Email</a>
-        <a href="${smsHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">💬 Send SMS</a>
-        <a href="${waHref}" target="_blank" class="btn-outline" style="padding:8px 14px; font-size:12px;">📱 WhatsApp API</a>
-        <a href="database.html" class="btn-primary" style="padding:8px 14px; font-size:12px;">🗄️ View in DB</a>
+        <a href="${emailHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">ðŸ“§ Send Email</a>
+        <a href="${smsHref}" class="btn-outline" style="padding:8px 14px; font-size:12px;">ðŸ’¬ Send SMS</a>
+        <a href="${waHref}" target="_blank" class="btn-outline" style="padding:8px 14px; font-size:12px;">ðŸ“± WhatsApp API</a>
+        <a href="database.html" class="btn-primary" style="padding:8px 14px; font-size:12px;">ðŸ—„ï¸ View in DB</a>
       </div>` : `
       <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Reference: <code>${ref}</code></div>`;
 
@@ -202,9 +202,9 @@ function handleBooking(event) {
 
   document.getElementById('successRef').innerHTML = `
     <div style="text-align:left;">
-      <div style="margin-bottom:8px;">👤 <strong>${firstName} ${lastName}</strong> (${vehicle})</div>
-      <div style="margin-bottom:8px;">🛠 ${service}</div>
-      <div style="margin-bottom:8px;">📅 ${dateFormatted} · ${time}</div>
+      <div style="margin-bottom:8px;">ðŸ‘¤ <strong>${firstName} ${lastName}</strong> (${vehicle})</div>
+      <div style="margin-bottom:8px;">ðŸ›  ${service}</div>
+      <div style="margin-bottom:8px;">ðŸ“… ${dateFormatted} Â· ${time}</div>
       ${adminActionsHtml}
     </div>`;
 
@@ -225,9 +225,9 @@ function resetForm() {
   document.getElementById('prefDate').min = tomorrow.toISOString().split('T')[0];
 }
 
-/* ═══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SCROLL REVEAL ANIMATION
-   ═══════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function revealOnScroll() {
   const reveals = document.querySelectorAll('.package-card, .tier-card, .why-card, .testimonial-card, .gallery-card');
@@ -252,7 +252,7 @@ function revealOnScroll() {
 
 window.addEventListener('DOMContentLoaded', revealOnScroll);
 
-/* ── Active nav link on scroll ── */
+/* â”€â”€ Active nav link on scroll â”€â”€ */
 const sections = document.querySelectorAll('section[id], footer[id]');
 const navLinks2 = document.querySelectorAll('.nav-links a');
 
@@ -274,9 +274,9 @@ function setActiveNav() {
 
 window.addEventListener('scroll', setActiveNav, { passive: true });
 
-/* ═══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    3D AUTOMOTIVE CARD TILT & SHEEN
-   ═══════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function init3DTilt() {
   const cards = document.querySelectorAll('.package-card, .tier-card, .why-card, .gallery-card');
   cards.forEach(card => {
@@ -302,7 +302,7 @@ function init3DTilt() {
 
 window.addEventListener('DOMContentLoaded', init3DTilt);
 
-/* ── 3D Scroll-Pull Car Background ── */
+/* â”€â”€ 3D Scroll-Pull Car Background â”€â”€ */
 function update3DScrollCar() {
   const section = document.getElementById('services');
   const bgCar = document.getElementById('servicesBgCar');
@@ -324,9 +324,9 @@ function update3DScrollCar() {
 window.addEventListener('scroll', update3DScrollCar, { passive: true });
 window.addEventListener('DOMContentLoaded', update3DScrollCar);
 
-/* ═══════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    ENQUIRY PILLS, WHATSAPP & CURTAIN FOOTER
-   ═══════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 let selectedEnquiryCategory = 'Service & Detailing';
 
 function selectEnquiryPill(btn, category) {
