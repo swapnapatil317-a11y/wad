@@ -112,7 +112,7 @@ function updateEstimate() {
   const catData = PARTS_DATA[catKey] || { laborRate: 1.2 };
   const partsCost = Math.round(partBase * makeMult);
   const laborCost = Math.round(partBase * (catData.laborRate - 1) * makeMult);
-  const tax = Math.round((partsCost + laborCost) * 0.08);
+  const tax = Math.round((partsCost + laborCost) * 0.18);
   const total = partsCost + laborCost + tax;
 
   resultDiv.innerHTML = `
@@ -120,19 +120,19 @@ function updateEstimate() {
       <h4>📋 Estimate for: ${makeLabel} – ${partLabel}</h4>
       <div class="estimate-row">
         <span class="label">Parts Cost</span>
-        <span class="value">$${partsCost.toLocaleString()}</span>
+        <span class="value">?${partsCost.toLocaleString('en-IN')}</span>
       </div>
       <div class="estimate-row">
         <span class="label">Labor Charge</span>
-        <span class="value">$${laborCost.toLocaleString()}</span>
+        <span class="value">?${laborCost.toLocaleString('en-IN')}</span>
       </div>
       <div class="estimate-row">
-        <span class="label">Tax & Fees (8%)</span>
-        <span class="value">$${tax.toLocaleString()}</span>
+        <span class="label">GST (18%)</span>
+        <span class="value">?${tax.toLocaleString('en-IN')}</span>
       </div>
       <div class="estimate-row estimate-total">
         <span class="label">Total Estimate</span>
-        <span class="value">$${total.toLocaleString()}</span>
+        <span class="value">?${total.toLocaleString('en-IN')}</span>
       </div>
     </div>`;
 }

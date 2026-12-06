@@ -24,12 +24,12 @@ function initDatabase() {
 
   if (!localStorage.getItem(DB_KEYS.SERVICES)) {
     const defaultServices = [
-      { id: 'SRV-01', name: 'Refresh Wash', category: 'Maintenance', price: 19, duration: '45 mins', warranty: 'N/A' },
-      { id: 'SRV-02', name: 'Full Detail', category: 'Maintenance', price: 79, duration: '3 hours', warranty: '30 Days' },
-      { id: 'SRV-03', name: 'Ultimate Care', category: 'Maintenance', price: 159, duration: '6 hours', warranty: '1 Year' },
-      { id: 'SRV-04', name: 'Silver Shield Ceramic', category: 'Ceramic Coating', price: 199, duration: '1 Day', warranty: '1 Year' },
-      { id: 'SRV-05', name: 'Gold Guard Ceramic', category: 'Ceramic Coating', price: 349, duration: '2 Days', warranty: '3 Years' },
-      { id: 'SRV-06', name: 'Platinum Armor Ceramic', category: 'Ceramic Coating', price: 549, duration: '3 Days', warranty: '5 Years' }
+      { id: 'SRV-01', name: 'Refresh Wash', category: 'Maintenance', price: 499, duration: '45 mins', warranty: 'N/A' },
+      { id: 'SRV-02', name: 'Full Detail', category: 'Maintenance', price: 2499, duration: '3 hours', warranty: '30 Days' },
+      { id: 'SRV-03', name: 'Ultimate Care', category: 'Maintenance', price: 5999, duration: '6 hours', warranty: '1 Year' },
+      { id: 'SRV-04', name: 'Silver Shield Ceramic', category: 'Ceramic Coating', price: 7999, duration: '1 Day', warranty: '1 Year' },
+      { id: 'SRV-05', name: 'Gold Guard Ceramic', category: 'Ceramic Coating', price: 14999, duration: '2 Days', warranty: '3 Years' },
+      { id: 'SRV-06', name: 'Platinum Armor Ceramic', category: 'Ceramic Coating', price: 24999, duration: '3 Days', warranty: '5 Years' }
     ];
     localStorage.setItem(DB_KEYS.SERVICES, JSON.stringify(defaultServices));
   }
@@ -37,15 +37,15 @@ function initDatabase() {
   if (!localStorage.getItem(DB_KEYS.APPOINTMENTS)) {
     const defaultAppointments = [
       { ref: 'ASP-849201', customer: 'Michael Rodriguez', email: 'michael@example.com', phone: '+1 555-0192', vehicle: 'BMW 5 Series 2022', service: 'Gold Guard – 3 Year ($899)', date: '2026-12-05', time: '10:00 AM – 12:00 PM', status: 'Confirmed' },
-      { ref: 'ASP-849202', customer: 'Sarah Chen', email: 'sarah@example.com', phone: '+1 555-0148', vehicle: 'Range Rover Sport', service: 'Ultimate Care ($349)', date: '2026-12-06', time: '2:00 PM – 4:00 PM', status: 'Pending' }
+      { ref: 'ASP-849202', customer: 'Sarah Chen', email: 'sarah@example.com', phone: '+1 555-0148', vehicle: 'Range Rover Sport', service: 'Ultimate Care (?5,999)', date: '2026-12-06', time: '2:00 PM – 4:00 PM', status: 'Pending' }
     ];
     localStorage.setItem(DB_KEYS.APPOINTMENTS, JSON.stringify(defaultAppointments));
   }
 
   if (!localStorage.getItem(DB_KEYS.ESTIMATES)) {
     const defaultEstimates = [
-      { id: 'EST-101', make: 'BMW', part: 'Brake Pads (Set of 4)', partsCost: 160, laborCost: 48, tax: 17, total: 225, date: '2026-12-02' },
-      { id: 'EST-102', make: 'Toyota', part: 'Oil Filter + Oil Change', partsCost: 60, laborCost: 6, tax: 5, total: 71, date: '2026-12-03' }
+      { id: 'EST-101', make: 'BMW', part: 'Brake Pads (Set of 4)', partsCost: 3200, laborCost: 960, tax: 749, total: 4909, date: '2026-12-02' },
+      { id: 'EST-102', make: 'Toyota', part: 'Oil Filter + Oil Change', partsCost: 1200, laborCost: 200, tax: 252, total: 1652, date: '2026-12-03' }
     ];
     localStorage.setItem(DB_KEYS.ESTIMATES, JSON.stringify(defaultEstimates));
   }

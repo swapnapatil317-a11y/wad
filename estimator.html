@@ -148,7 +148,7 @@
     const catData = PARTS_DATA[catKey] || { laborRate: 1.2 };
     const partsCost = Math.round(partBase * makeMult);
     const laborCost = Math.round(partBase * (catData.laborRate - 1) * makeMult);
-    const tax = Math.round((partsCost + laborCost) * 0.08);
+    const tax = Math.round((partsCost + laborCost) * 0.18);
     lastEstimate = {
       id: 'EST-' + Date.now().toString().slice(-4),
       make: document.getElementById('carMake').options[document.getElementById('carMake').selectedIndex].text,
