@@ -214,9 +214,28 @@
     if (!pendingRegOtp) {
       pendingRegOtp = Math.floor(100000 + Math.random() * 900000).toString();
       document.getElementById('regOtpStep').style.display = 'block';
-      document.getElementById('regOtpHint').innerHTML = `Verification OTP sent to <strong>${email}</strong> (Demo OTP: <code>${pendingRegOtp}</code>)`;
+      document.getElementById('regOtpHint').innerHTML = `Sending 6-digit OTP to <strong>${email}</strong>...`;
       document.getElementById('regSubmitBtn').textContent = '✅ Verify OTP & Save to Database';
-      showMsg('Please enter the 6-digit OTP sent to your Gmail to complete registration.', 'success');
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'AutoShield Pro - Gmail Verification OTP',
+          name: fullName,
+          username: username,
+          otp: pendingRegOtp,
+          message: `Your AutoShield Pro verification OTP is: ${pendingRegOtp}`
+        })
+      })
+      .then(r => r.json())
+      .then(() => {
+        document.getElementById('regOtpHint').innerHTML = `✅ Verification OTP sent to <strong>${email}</strong>! Check your Gmail inbox (or Spam).`;
+        showMsg('OTP email sent to ' + email + '! Enter the 6-digit code below.', 'success');
+      })
+      .catch(() => {
+        document.getElementById('regOtpHint').innerHTML = `OTP generated for <strong>${email}</strong> (Offline/Fallback OTP: <code>${pendingRegOtp}</code>)`;
+      });
       return;
     }
 
@@ -253,9 +272,27 @@
     if (!pendingForgotOtp) {
       pendingForgotOtp = Math.floor(100000 + Math.random() * 900000).toString();
       document.getElementById('forgotOtpStep').style.display = 'block';
-      document.getElementById('forgotOtpHint').innerHTML = `Reset OTP sent to <strong>${found.email}</strong> (Demo OTP: <code>${pendingForgotOtp}</code>)`;
+      document.getElementById('forgotOtpHint').innerHTML = `Sending Reset OTP to <strong>${found.email}</strong>...`;
       document.getElementById('forgotSubmitBtn').textContent = '🔄 Verify OTP & Reset Password';
-      showMsg('Reset OTP sent! Enter the 6-digit OTP and your new password.', 'success');
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(found.email)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'AutoShield Pro - Password Reset OTP',
+          username: found.username,
+          otp: pendingForgotOtp,
+          message: `Your AutoShield Pro password reset OTP is: ${pendingForgotOtp}`
+        })
+      })
+      .then(r => r.json())
+      .then(() => {
+        document.getElementById('forgotOtpHint').innerHTML = `✅ Reset OTP sent to <strong>${found.email}</strong>! Check your Gmail inbox.`;
+        showMsg('Reset OTP sent to ' + found.email + '! Enter the 6-digit OTP and your new password.', 'success');
+      })
+      .catch(() => {
+        document.getElementById('forgotOtpHint').innerHTML = `Reset OTP for <strong>${found.email}</strong> (Fallback OTP: <code>${pendingForgotOtp}</code>)`;
+      });
       return;
     }
 
